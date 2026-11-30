@@ -386,6 +386,61 @@
             hold-trigger-on-release;
         };
 
+        // Hyper+S, then S again within the tap-dance term, sends Hyper+F20
+        // (AeroSpace lays out workspace S). The four nested mod-morphs act as
+        // AND: only with all of Ctrl, Alt, Shift and Cmd held does S go through
+        // the tap dance, so a plain s, Cmd+S or Shift+S is not delayed.
+        s_dance: s_dance {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp S>, <&kp F20>;
+        };
+
+        s_mm_gui: s_mm_gui {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp S>, <&s_dance>;
+            mods = <(MOD_LGUI)>;
+            keep-mods = <(MOD_LGUI)>;
+        };
+
+        s_mm_shift: s_mm_shift {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp S>, <&s_mm_gui>;
+            mods = <(MOD_LSFT)>;
+            keep-mods = <(MOD_LSFT)>;
+        };
+
+        s_mm_alt: s_mm_alt {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp S>, <&s_mm_shift>;
+            mods = <(MOD_LALT)>;
+            keep-mods = <(MOD_LALT)>;
+        };
+
+        s_hyper: s_hyper {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp S>, <&s_mm_alt>;
+            mods = <(MOD_LCTL)>;
+            keep-mods = <(MOD_LCTL)>;
+        };
+
+        // Home-row Alt on S, like lbhm, but the tap is the Hyper-aware S above.
+        lbhm_s: left_balanced_homerow_mod_s {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;       // the tap parameter is ignored: the tap is always s_hyper
+            tapping-term-ms = <219>;
+            quick-tap-ms = <175>;
+            flavor = "balanced";
+            bindings = <&kp>, <&s_hyper>;
+            hold-trigger-key-positions = < 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 36 37 38 39 40 41 >;
+            hold-trigger-on-release;
+        };
+
         rbhm: right_balanced_homerow_mods {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -428,7 +483,7 @@
             display-name = "Base";
             bindings = <
 &gresc     &kp Q         &kp W            &kp E              &kp R         &kp T        &kp Y           &kp U            &kp I               &kp O            &kp P                 &kp LEFT_BRACKET
-&kp TAB    &lbhm SC_L A&lbhm LALT S  &lbhm LEFT_SHIFT D  &lbhm OT_L F   &kp G        &kp H           &rbhm OT_L J      &rbhm RSHIFT K  &rbhm LALT L  &rbhm SC_R SEMICOLON  &sqtctrl
+&kp TAB    &lbhm SC_L A&lbhm_s LALT S  &lbhm LEFT_SHIFT D  &lbhm OT_L F   &kp G        &kp H           &rbhm OT_L J      &rbhm RSHIFT K  &rbhm LALT L  &rbhm SC_R SEMICOLON  &sqtctrl
 &sk LSHFT  &kp Z         &kp X            &kp C              &kp V         &kp B        &kp N           &kp M            &kp COMMA           &kp DOT          &kp FSLH              &sk RSHIFT
                                           &kp SC_L           &lt 2 TAB     &mt HYPER RET &underspace     &lt 3 BACKSPACE  &mt HYPER DEL
             >;

@@ -1,0 +1,7 @@
+# Обычная S без Hyper: tap dance не участвует, нажатие и отпускание как есть
+press S
+wait 50
+release S
+---
+press S
+release S

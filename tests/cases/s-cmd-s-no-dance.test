@@ -1,0 +1,10 @@
+# Cmd+S (SC_L thumb) не попадает в tap dance: одно нажатие, без ожидания второго
+press T1
+wait 250
+tap S
+release T1
+---
+press SC
+press S
+release S
+release SC

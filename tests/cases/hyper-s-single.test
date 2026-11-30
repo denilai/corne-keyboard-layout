@@ -1,0 +1,11 @@
+# Hyper + S один раз = Hyper+S (после окна tap dance)
+press T6
+wait 250
+tap S
+wait 400
+release T6
+---
+press LGUI [LALT+LCTRL+LSHIFT]
+press S
+release S
+release LGUI [LALT+LCTRL+LSHIFT]

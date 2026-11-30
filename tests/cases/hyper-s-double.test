@@ -1,0 +1,13 @@
+# Hyper (левый Enter thumb) + S дважды быстро = Hyper+F20: AeroSpace запускает раскладку S
+press T6
+wait 250
+tap S
+wait 80
+tap S
+wait 400
+release T6
+---
+press LGUI [LALT+LCTRL+LSHIFT]
+press F20
+release F20
+release LGUI [LALT+LCTRL+LSHIFT]
