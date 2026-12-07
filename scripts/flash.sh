@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Прошить одну часть клавиатуры файлом из firmware/*.uf2 (Linux и macOS).
+# Прошить одну часть клавиатуры файлом из firmware/*.uf2 (Linux, macOS, Git Bash на Windows).
 #
 #   scripts/flash.sh dongle mac|linux        # плата (nice!nano / XIAO) определяется по флешке
 #   scripts/flash.sh left                    # левая половина (схема с донглом)
@@ -41,8 +41,10 @@ dongle | central-left)
 esac
 
 uf2_drive() {
-    local d
-    for d in /media/"$USER"/* /run/media/"$USER"/* /Volumes/*; do
+    local d win=()
+    # Git Bash (Windows): drives are /c, /d, ...; they are not listed in /, so no glob.
+    case "$(uname -s)" in MINGW* | MSYS* | CYGWIN*) win=(/{d..z}) ;; esac
+    for d in /media/"${USER:-}"/* /run/media/"${USER:-}"/* /Volumes/* ${win[@]+"${win[@]}"}; do
         [ -f "$d/INFO_UF2.TXT" ] && { echo "$d"; return 0; }
     done
     return 1

@@ -1,0 +1,5 @@
+# Scripts run in bash/python also on Windows (Git Bash): with core.autocrlf=true
+# they would be checked out with CRLF and fail ("$'\r': command not found").
+*.sh       text eol=lf
+*.py       text eol=lf
+.githooks/* text eol=lf
