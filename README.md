@@ -451,6 +451,8 @@ reloads on save. The script changes only the Corne and built-in keyboard entries
 - F1–F12 stay F-keys;
 - no modifier remaps: the macOS build already has Cmd and Ctrl in place;
 - rules from `macos/karabiner/*.json` (descriptions start with `Corne:` or `Built-in keyboard:`).
+- Globe (Fn) + F on the built-in keyboard is swallowed (`builtin-no-globe-fullscreen.json`): native full screen
+  taken outside AeroSpace breaks the workspace tree; the Corne's own Globe (F18 → Globe) is not affected.
 
 To change the characters or add an input source, edit
 [macos/karabiner/corne-punctuation.json](macos/karabiner/corne-punctuation.json)

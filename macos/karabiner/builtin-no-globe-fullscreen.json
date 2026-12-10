@@ -1,0 +1,23 @@
+{
+  "title": "Built-in keyboard: Globe+F disabled",
+  "rules": [
+    {
+      "description": "Built-in keyboard: Globe (Fn) + F does nothing (macOS native full screen breaks the AeroSpace tree; use Hyper+Enter instead)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f",
+            "modifiers": {
+              "mandatory": ["fn"],
+              "optional": ["caps_lock"]
+            }
+          },
+          "to": [
+            { "key_code": "vk_none" }
+          ]
+        }
+      ]
+    }
+  ]
+}
