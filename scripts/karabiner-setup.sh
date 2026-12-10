@@ -10,9 +10,10 @@
 # selected profile, and leaves everything else as is (backup goes to
 # ~/.config/karabiner/automatic_backups/ before writing):
 #
-#   - devices: Corne is modified, the built-in keyboard is ignored. Karabiner
-#     sends all keys of grabbed keyboards through one virtual keyboard of one
-#     type (ANSI/ISO), so it should grab only the Corne.
+#   - devices: Corne is modified, the built-in keyboard is grabbed too (Hyper for
+#     AeroSpace: Cmd + § held, macos/karabiner/builtin-hyper.json). Karabiner sends
+#     all keys of grabbed keyboards through one virtual keyboard of one type
+#     (ANSI/ISO): check that the built-in § and ` keys are not swapped.
 #   - virtual_hid_keyboard.keyboard_type_v2 = ansi: the Corne sends ANSI codes.
 #     With "iso" macOS swaps ` ~ and § ± on the Corne.
 #   - Corne fn_function_keys: F1..F12 stay F-keys (Karabiner maps them to
@@ -21,7 +22,8 @@
 # Modifiers are not remapped here: the macOS firmware build already puts Cmd
 # and Ctrl where they belong (README, "Target OS"). The Corne entry is
 # rewritten as a whole, so remaps left from earlier versions are removed.
-#   - complex_modifications: rules whose description starts with "Corne:" are
+#   - complex_modifications: rules whose description starts with "Corne:" or
+#     "Built-in keyboard:" are
 #     replaced with the ones from macos/karabiner/*.json (the punctuation rule).
 #     The rule files are also copied to assets/complex_modifications, where the
 #     settings window lists them under "Add predefined rule".
@@ -65,11 +67,12 @@ devices.append({
         {"from": {"key_code": f"f{i}"}, "to": [{"key_code": f"f{i}"}]} for i in range(1, 13)
     ],
 })
-devices.append({"identifiers": BUILT_IN, "ignore": True})
+devices.append({"identifiers": BUILT_IN, "ignore": False})   # grabbed: Hyper for AeroSpace (macos/karabiner/builtin-hyper.json)
 profile["devices"] = devices
 
 cm = profile.setdefault("complex_modifications", {})
-rules = [r for r in cm.get("rules", []) if not r.get("description", "").startswith("Corne:")]
+OURS = ("Corne:", "Built-in keyboard:")
+rules = [r for r in cm.get("rules", []) if not r.get("description", "").startswith(OURS)]
 # "{{REPO}}" in rules (shell_command paths) is this repo's path.
 repo = os.environ["CORNE_REPO"]
 for f in rule_files:
@@ -94,7 +97,7 @@ else
 fi
 
 mkdir -p "$KDIR/assets/complex_modifications"
-rm -f "$KDIR/assets/complex_modifications"/corne-*.json   # renamed or removed rule files
+rm -f "$KDIR/assets/complex_modifications"/corne-*.json "$KDIR/assets/complex_modifications"/builtin-*.json   # renamed or removed rule files
 for f in "$RULES_DIR"/*.json; do   # with {{REPO}} filled in, as in karabiner.json
     sed "s#{{REPO}}#$REPO#g" "$f" >"$KDIR/assets/complex_modifications/$(basename "$f")"
 done
@@ -103,4 +106,4 @@ done
 "$REPO/scripts/keymap-view.sh" build && echo "built ~/Applications/KeymapView.app"
 
 open -g -a Karabiner-Elements
-echo "Karabiner-Elements is running. Check Settings → Devices: only Corne is modified."
+echo "Karabiner-Elements is running. Check Settings → Devices: Corne and the built-in keyboard are modified."

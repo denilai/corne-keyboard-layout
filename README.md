@@ -443,13 +443,14 @@ scripts/karabiner-setup.sh          # apply (backup first) and start Karabiner
 ```
 
 Karabiner is configured by `~/.config/karabiner/karabiner.json`, which it
-reloads on save. The script changes only the Corne entries there, the rest stays:
+reloads on save. The script changes only the Corne and built-in keyboard entries there, the rest stays:
 
-- only the Corne is grabbed, the built-in keyboard is ignored;
+- the Corne and the built-in keyboard are grabbed (the built-in one gives Hyper for AeroSpace: hold Cmd + `§`,
+  rule `macos/karabiner/builtin-hyper.json`; check that its `§` and `` ` `` are not swapped by the `ansi` type);
 - virtual keyboard type `ansi` (with `iso` macOS swaps `` ` ~ `` and `§ ±`);
 - F1–F12 stay F-keys;
 - no modifier remaps: the macOS build already has Cmd and Ctrl in place;
-- rules from `macos/karabiner/*.json` (descriptions start with `Corne:`).
+- rules from `macos/karabiner/*.json` (descriptions start with `Corne:` or `Built-in keyboard:`).
 
 To change the characters or add an input source, edit
 [macos/karabiner/corne-punctuation.json](macos/karabiner/corne-punctuation.json)
