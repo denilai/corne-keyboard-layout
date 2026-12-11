@@ -1,0 +1,40 @@
+{
+  "title": "Corne: Ctrl+K+S restarts Dock and Spotlight",
+  "rules": [
+    {
+      "description": "Corne: Ctrl + K + S (together) restarts Dock and Spotlight (Apps and Cmd+Space stop opening after a monitor is unplugged); works on any keyboard",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "simultaneous": [
+              {
+                "key_code": "k"
+              },
+              {
+                "key_code": "s"
+              }
+            ],
+            "simultaneous_options": {
+              "key_down_order": "insensitive",
+              "key_up_order": "insensitive"
+            },
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "/usr/bin/killall Dock; /usr/bin/killall Spotlight"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
