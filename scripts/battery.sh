@@ -12,6 +12,8 @@
 # system_profiler show nothing), so on macOS the levels are read directly with
 # CoreBluetooth: scripts/battery-mac.swift. The first run asks for Bluetooth
 # access for the terminal app. Linux: upower reads the service itself.
+# Windows (Git Bash or PowerShell): scripts/battery.ps1, Windows keeps the level
+# of the Battery Service in a device property; it shows the left half only.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -24,6 +26,9 @@ Linux)
     upower -e | grep -i -E 'keyboard|battery_hid' | while read -r dev; do
         upower -i "$dev" | grep -E 'model|percentage' | paste -sd' ' -
     done
+    ;;
+MINGW*|MSYS*|CYGWIN*)
+    exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$REPO/scripts/battery.ps1")" "$@"
     ;;
 *)
     echo "unsupported OS" >&2
