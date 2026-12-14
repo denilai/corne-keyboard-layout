@@ -228,6 +228,39 @@ of a setup from it. To add a setup (e.g. right half as central), add a shield
 under `config/boards/shields/corne/` (key pins are in `corne_left.dtsi` /
 `corne_right.dtsi`) and an entry in `MODES`.
 
+## Bluetooth profiles: select, clear, reset
+
+The keyboard (the left half, or the dongle) keeps 5 Bluetooth profiles, one
+per computer. The keys are on the `Utils` layer, bottom row, left to right:
+`BT_CLR`, `BT_SEL 0` … `BT_SEL 4`. Hold the Backspace thumb (right, `&lt 3`)
+and press the key.
+
+| Task | Keys |
+|---|---|
+| Switch to a profile | hold Backspace thumb + `BT_SEL n` (second to sixth key of the bottom row) |
+| Clear the current profile | hold Backspace thumb + `BT_CLR` (leftmost key of the bottom row) |
+| Pair a computer anew | `BT_SEL n`, then `BT_CLR`, then remove "Corne" on the computer and pair again |
+| Clear all profiles | flash with a settings reset: `scripts/flash-all.sh --reset` (there is no `BT_CLR_ALL` key) |
+
+`BT_CLR` clears only the selected profile, so select it first. A cleared
+profile advertises again, and the computer sees "Corne" as new.
+
+**The computer does not connect after flashing.** The macOS Bluetooth log
+(`log stream --predicate 'process == "bluetoothd"'`, the archive of
+`log show` can be corrupt) shows the keyboard rejecting the pairing:
+
+```
+Stack.SMP  StartPairing was called
+Stack.SMP  Peer sent Pairing Failed with reason=8
+Server.LE.Security  Pairing failed to device "…" with error 4815
+```
+
+`reason=8` (SMP "Unspecified Reason") means the profile still holds a bond
+with the computer that the computer has already forgotten (it was removed in
+System Settings or lost after a reflash). The keyboard does not accept a new
+pairing over the old bond. Fix: select the profile, `BT_CLR`, remove "Corne"
+in System Settings → Bluetooth, pair again.
+
 ## Battery and sleep
 
 Halves go to deep sleep after a time without key presses
