@@ -1021,6 +1021,7 @@ path.combo {
 <text x="-26" y="-17" style="text-anchor: start; font-size: 8px; fill: #888; font-weight: normal">21</text></g>
 <g transform="translate(756, 105)" class="key keypos-22">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key" />
+<text x="0" y="0" class="key tap">Gui+E</text>
 <text x="-26" y="-17" style="text-anchor: start; font-size: 8px; fill: #888; font-weight: normal">22</text></g>
 <g transform="translate(812, 105)" class="key keypos-23">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key" />
