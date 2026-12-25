@@ -102,6 +102,9 @@
  * Globe key (macos/karabiner/corne-lang-switch.json): macOS ignores the
  * consumer usage that stands for Globe on other keyboards (0x029D). */
 #define LANG_NEXT   F18
+/* Mic mute: F17, unused on macOS. macOS has no mic-mute key, Karabiner runs
+ * a script on it (macos/karabiner/corne-mic-mute.json). */
+#define MIC_MUTE    F17
 #define WORD_PREV   LA(LEFT)
 #define WORD_NEXT   LA(RIGHT)
 #define LINE_START  LG(LEFT)            /* Home/End scroll the document on macOS */
@@ -124,6 +127,7 @@
 #define DESK_PREV   LC(LA(LEFT))
 #define DESK_NEXT   LC(LA(RIGHT))
 #define LANG_NEXT   LG(SPACE)           /* GNOME: next input source */
+#define MIC_MUTE    F17                 /* GNOME: bind in Settings → Keyboard → Custom Shortcuts */
 #define WORD_PREV   LC(LEFT)
 #define WORD_NEXT   LC(RIGHT)
 #define LINE_START  HOME
@@ -514,7 +518,7 @@
             display-name = "Utils";
             bindings = <
 &kp LOCK     &kp C_BRI_DN    &kp C_BRI_UP  &kp SHOT_FULL     &kp SHOT_AREA &kp SHOT_VIDEO  &none            &mkp MB1        &mkp MB2        &mkp MB3          &none        &studio_unlock
-&kp C_MUTE   &kp C_VOL_DN    &kp C_VOL_UP  &kp C_PREVIOUS    &kp C_PP      &kp C_NEXT      &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP    &mmv MOVE_RIGHT   &none        &none
+&kp C_MUTE   &kp C_VOL_DN    &kp C_VOL_UP  &kp C_PREVIOUS    &kp C_PP      &kp C_NEXT      &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP    &mmv MOVE_RIGHT   &none        &kp MIC_MUTE
 &bt BT_CLR   &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2      &bt BT_SEL 3  &bt BT_SEL 4    &none            &mkp MB4        &msc SCRL_DOWN  &msc SCRL_UP      &mkp MB5     &none
                                            &none             &none         &none           &mkp MB1         &mkp MB2        &none
             >;

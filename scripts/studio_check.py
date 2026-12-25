@@ -172,6 +172,7 @@ KEY_NAMES = {0x28: "RET", 0x29: "ESC", 0x2A: "BSPC", 0x2B: "TAB", 0x2C: "SPACE",
 KEY_NAMES.update({0x04 + i: c for i, c in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZ")})
 KEY_NAMES.update({0x1E + i: "N" + c for i, c in enumerate("1234567890")})
 KEY_NAMES.update({0x3A + i: f"F{i + 1}" for i in range(12)})
+KEY_NAMES.update({0x68 + i: f"F{i + 13}" for i in range(12)})   # F13..F24
 KEY_NAMES.update({0x59 + i: "KP_N" + c for i, c in enumerate("1234567890")})
 MODS = ["LCTRL", "LSHIFT", "LALT", "LGUI", "RCTRL", "RSHIFT", "RALT", "RGUI"]
 KEY_NAMES.update({0xE0 + i: m for i, m in enumerate(MODS)})

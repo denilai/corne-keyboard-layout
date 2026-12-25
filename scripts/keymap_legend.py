@@ -63,6 +63,7 @@ NOTES = [
     ("BT 0–4", "Bluetooth profile"),
     ("BT CLR", "forget the host of this profile"),
     ("UNLOCK", "unlock ZMK Studio"),
+    ("Small number", "key position in the keymap (0–41, row by row)"),
     ("Drawn", "macOS build (Linux: README)"),
 ]
 
@@ -83,6 +84,17 @@ def drop_combos_off_base(root):
             for child in list(parent):
                 if child.get("class", "").split()[:1] == ["combo"]:
                     parent.remove(child)
+
+
+def number_keys(root):
+    """Key number in the top-left corner: the index in the bindings of corne.keymap."""
+    for g in root.iter(NS + "g"):
+        cls = g.get("class", "").split()
+        pos = next((c[len("keypos-"):] for c in cls if c.startswith("keypos-")), None)
+        if "key" not in cls or pos is None:
+            continue
+        el(g, "text", pos, x=-26, y=-17,
+           style="text-anchor: start; font-size: 8px; fill: #888; font-weight: normal")
 
 
 def sample_key(g, x, y, tap, hold, shifted, kind):
@@ -135,6 +147,7 @@ def main():
     tree = ET.parse(path)
     root = tree.getroot()
     drop_combos_off_base(root)
+    number_keys(root)
     w, h = int(float(root.get("width"))), int(float(root.get("height")))
     h += legend(root, h)
     # White background: the SVG is transparent, unreadable on dark pages.
