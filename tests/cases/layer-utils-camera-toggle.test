@@ -1,0 +1,8 @@
+# Удержание BSPC (Utils) + ; = камера в Google Meet: SC+E (Cmd+E на Mac, Ctrl+E на Linux)
+press T5
+wait 250
+tap SEMI
+release T5
+---
+press E [SC]
+release E [SC]

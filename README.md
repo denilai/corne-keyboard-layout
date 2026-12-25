@@ -86,6 +86,7 @@ So if a key stops working, check that its shortcut is still enabled in the OS
 | Volume + / − | combo `[`+`'` / `'`+right Shift; or Utils + S / A | consumer `C_VOL_UP` / `C_VOL_DN` | none | same |
 | Mute | Utils + outer left (`⌘` key) | consumer `C_MUTE` | none | same |
 | Mic mute | Utils + outer right key of the middle row (`'`) | F17, the [Mic Mute](https://github.com/brettinternet/mic-mute) app mutes the input device and shows it in the menu bar | Mic Mute: `~/Library/Application Support/mic-mute/settings.json`, `mic_shortcut` = `F17`, no modifiers | F17, bind it in Settings → Keyboard → Custom Shortcuts |
+| Camera on / off (Google Meet) | Utils + key to the left of mic mute (`;`) | ⌘E, works in the focused Meet window | Meet shortcut, fixed | Ctrl+E |
 | Previous / play-pause / next | Utils + D / F / G | consumer keys | none | same |
 | Display brightness − / + | Utils + Q / W | consumer `C_BRI_DN` / `C_BRI_UP` | none | same |
 | Lock screen | Utils + Esc | ⌃⌘Q | Apple menu, fixed | Super+L |

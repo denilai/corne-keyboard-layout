@@ -144,6 +144,9 @@
 #define COPY        SC(C)
 #define PASTE       SC(V)
 #define REDO        SC(LS(Z))
+/* Google Meet: camera on / off (Cmd+E on macOS, Ctrl+E on Linux). macOS has
+ * no system camera switch, so it works only in the focused Meet window. */
+#define CAM_TOGGLE  SC(E)
 /* Hyper = all four modifiers: free on both systems, for shortcuts bound in the
  * OS or in AeroSpace (README: "App launch shortcuts"). Held on either thumb:
  * Del (right) or Enter (left), so letters of both halves are reachable. */
@@ -518,7 +521,7 @@
             display-name = "Utils";
             bindings = <
 &kp LOCK     &kp C_BRI_DN    &kp C_BRI_UP  &kp SHOT_FULL     &kp SHOT_AREA &kp SHOT_VIDEO  &none            &mkp MB1        &mkp MB2        &mkp MB3          &none        &studio_unlock
-&kp C_MUTE   &kp C_VOL_DN    &kp C_VOL_UP  &kp C_PREVIOUS    &kp C_PP      &kp C_NEXT      &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP    &mmv MOVE_RIGHT   &none        &kp MIC_MUTE
+&kp C_MUTE   &kp C_VOL_DN    &kp C_VOL_UP  &kp C_PREVIOUS    &kp C_PP      &kp C_NEXT      &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP    &mmv MOVE_RIGHT   &kp CAM_TOGGLE &kp MIC_MUTE
 &bt BT_CLR   &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2      &bt BT_SEL 3  &bt BT_SEL 4    &none            &mkp MB4        &msc SCRL_DOWN  &msc SCRL_UP      &mkp MB5     &none
                                            &none             &none         &none           &mkp MB1         &mkp MB2        &none
             >;
