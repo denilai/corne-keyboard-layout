@@ -1,8 +1,8 @@
-# keymap: 44f400b280da
+# keymap: 93e26b3e7680
 device: Corne
 layout* 6 Column: 42 keys
 layout  5 Column: 36 keys
-behaviors: ARROW_FUNC, ARROW_FUNC_TAP, Bluetooth, Bootloader, Caps Word, EMDSH, Grave/Escape, Key Press, Key Repeat, Key Toggle, Layer-Tap, Mod-Tap, Momentary Layer, Mouse Key Press, None, Output Selection, Reset, Sticky Key, Sticky Layer, Studio Unlock, To Layer, Toggle Layer, Transparent, UNDERSPACE, caps_lock, left_balanced_homerow_mods, mouse_move, mouse_scroll, right_balanced_homerow_mods, squote_lctrl
+behaviors: ARROW_FUNC, ARROW_FUNC_TAP, Bluetooth, Bootloader, Caps Word, EMDSH, Grave/Escape, Key Press, Key Repeat, Key Toggle, Layer-Tap, Mod-Tap, Momentary Layer, Mouse Key Press, None, Output Selection, Reset, Sticky Key, Sticky Layer, Studio Unlock, To Layer, Toggle Layer, Transparent, UNDERSPACE, caps_lock, left_balanced_homerow_mod_s, left_balanced_homerow_mods, mouse_move, mouse_scroll, right_balanced_homerow_mods, s_dance, s_hyper, s_mm_alt, s_mm_gui, s_mm_shift, squote_lctrl
 layers: 4 used, 2 free
 
 [Base] (42 keys)
@@ -25,6 +25,6 @@ layers: 4 used, 2 free
 
 [Utils] (42 keys)
    LG(LC(Q)) |   C_BRI_DN |   C_BRI_UP | LG(LS(N3)) | LG(LS(N4)) | LG(LS(N5)) |       None | Mouse Key  | Mouse Key  | Mouse Key  |       None | Studio Unl
-      C_MUTE |   C_VOL_DN |   C_VOL_UP |     C_PREV |       C_PP |     C_NEXT | mouse_move | mouse_move | mouse_move | mouse_move |       None |       None
+      C_MUTE |   C_VOL_DN |   C_VOL_UP |     C_PREV |       C_PP |     C_NEXT | mouse_move | mouse_move | mouse_move | mouse_move |       None |        F17
    Bluetooth | Bluetooth  | Bluetooth  | Bluetooth  | Bluetooth  | Bluetooth  |       None | Mouse Key  | mouse_scro | mouse_scro | Mouse Key  |       None
                                                None |       None |       None | Mouse Key  | Mouse Key  |       None
