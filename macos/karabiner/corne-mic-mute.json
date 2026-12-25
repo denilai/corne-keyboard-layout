@@ -1,0 +1,16 @@
+{
+  "title": "Corne: mic mute",
+  "rules": [
+    {
+      "description": "Corne: F17 = mute / unmute the microphone (Utils + outer right key of the middle row)",
+      "manipulators": [
+        { "type": "basic",
+          "from": { "key_code": "f17", "modifiers": { "optional": ["any"] } },
+          "to": [{ "shell_command": "{{REPO}}/scripts/mic-mute.sh" }],
+          "conditions": [
+            { "type": "device_if", "identifiers": [{ "vendor_id": 7504, "product_id": 24926 }] }
+          ] }
+      ]
+    }
+  ]
+}
