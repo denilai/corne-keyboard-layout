@@ -102,8 +102,8 @@
  * Globe key (macos/karabiner/corne-lang-switch.json): macOS ignores the
  * consumer usage that stands for Globe on other keyboards (0x029D). */
 #define LANG_NEXT   F18
-/* Mic mute: F17, unused on macOS. macOS has no mic-mute key, Karabiner runs
- * a script on it (macos/karabiner/corne-mic-mute.json). */
+/* Mic mute: F17, unused on macOS. macOS has no mic-mute key: the Mic Mute
+ * app (github.com/brettinternet/mic-mute) has F17 as its global shortcut. */
 #define MIC_MUTE    F17
 #define WORD_PREV   LA(LEFT)
 #define WORD_NEXT   LA(RIGHT)
